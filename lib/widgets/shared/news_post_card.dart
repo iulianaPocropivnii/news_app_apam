@@ -1,27 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../../models/publisher_model.dart';
+import '../../models/recommendation_model.dart';
+import '../shared/network_image_with_placeholder.dart';
 
-// Enum for card action type
 enum NewsCardAction { follow, more }
 
 class NewsPostCard extends StatelessWidget {
-  final String publisherName;
-  final String publisherLogo;
-  final String date;
-  final String title;
-  final String category;
-  final String imagePath;
+  final Recommendation recommendation;
   final VoidCallback? onTapPublisher;
   final NewsCardAction actionType;
 
   const NewsPostCard({
     super.key,
-    required this.publisherName,
-    required this.publisherLogo,
-    required this.date,
-    required this.title,
-    required this.category,
-    required this.imagePath,
+    required this.recommendation,
     this.onTapPublisher,
     this.actionType = NewsCardAction.more,
   });
@@ -38,15 +30,37 @@ class NewsPostCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header (publisher logo, name, date, action button)
+          // Header
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: onTapPublisher,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(publisherLogo, width: 40, height: 40),
+                onTap:
+                    onTapPublisher ??
+                    () {
+                      final publisher = PublisherModel(
+                        username: recommendation.publisher,
+                        name: recommendation.publisher,
+                        verified: recommendation.publisherVerified,
+                        logo: recommendation.publisherIcon,
+                        bio: "",
+                        newsCount: "0",
+                        followers: "0",
+                        following: 0,
+                        isFollowing: false,
+                      );
+                      Navigator.pushNamed(
+                        context,
+                        '/publisher',
+                        arguments: publisher,
+                      );
+                    },
+                child: NetworkImageWithPlaceholder(
+                  imageUrl: recommendation.publisherIcon,
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  isSvg: recommendation.publisherIcon.endsWith('.svg'),
                 ),
               ),
               const SizedBox(width: 12),
@@ -56,23 +70,24 @@ class NewsPostCard extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        publisherName,
+                        recommendation.publisher,
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
                       ),
                       const SizedBox(width: 4),
-                      const Icon(
-                        Icons.verified,
-                        color: Color(0xFF2ABAFF),
-                        size: 16,
-                      ),
+                      if (recommendation.publisherVerified)
+                        const Icon(
+                          Icons.verified,
+                          color: Color(0xFF2ABAFF),
+                          size: 16,
+                        ),
                     ],
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    date,
+                    recommendation.date,
                     style: const TextStyle(color: Colors.grey, fontSize: 14),
                   ),
                 ],
@@ -81,27 +96,20 @@ class NewsPostCard extends StatelessWidget {
               _buildActionWidget(),
             ],
           ),
-
           const SizedBox(height: 16),
-
-          // Section: Title
           Text(
-            title,
+            recommendation.title,
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
-
           const SizedBox(height: 12),
-
-          // Category Chip
           Chip(
             label: Text(
-              category,
+              recommendation.category,
               style: const TextStyle(
                 fontFamily: 'SourceSansPro',
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
                 height: 1.0,
-                letterSpacing: 0,
                 color: Color(0xFF2ABAFF),
               ),
             ),
@@ -111,24 +119,17 @@ class NewsPostCard extends StatelessWidget {
               side: const BorderSide(color: Color(0x4D2ABAFF)),
             ),
           ),
-
           const SizedBox(height: 12),
-
-          // Image
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              imagePath,
-              fit: BoxFit.cover,
-              width: double.infinity,
-            ),
+          NetworkImageWithPlaceholder(
+            imageUrl: recommendation.image,
+            width: double.infinity,
+            height: 200,
           ),
         ],
       ),
     );
   }
 
-  // Action Widget (Follow button + More icon or only More icon)
   Widget _buildActionWidget() {
     final moreButton = IconButton(
       icon: SvgPicture.asset(
