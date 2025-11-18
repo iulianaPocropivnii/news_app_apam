@@ -1,22 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../models/news_model.dart';
+import '../shared/network_image_with_placeholder.dart';
 
 class TrendingCard extends StatelessWidget {
-  final String category;
-  final String imagePath;
-  final String title;
-  final String sourceLogo;
-  final String source;
-  final String date;
+  final NewsModel news;
 
-  const TrendingCard({
-    super.key,
-    required this.category,
-    required this.imagePath,
-    required this.title,
-    required this.sourceLogo,
-    required this.source,
-    required this.date,
-  });
+  const TrendingCard({super.key, required this.news});
 
   @override
   Widget build(BuildContext context) {
@@ -38,13 +27,35 @@ class TrendingCard extends StatelessWidget {
                 // News Image
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.0),
-                  child: Image.asset(
-                    imagePath,
+                  child: Image.network(
+                    news.image, // URL din JSON
                     height: 160,
                     width: 285,
                     fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return Container(
+                        height: 160,
+                        width: 285,
+                        alignment: Alignment.center,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.blue,
+                        ),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        height: 160,
+                        width: 285,
+                        color: Colors.grey[300],
+                        alignment: Alignment.center,
+                        child: const Icon(Icons.broken_image, size: 40),
+                      );
+                    },
                   ),
                 ),
+
                 // Category Chip
                 Positioned(
                   top: 10,
@@ -52,24 +63,19 @@ class TrendingCard extends StatelessWidget {
                   child: Container(
                     width: 84,
                     height: 27,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 6,
-                      horizontal: 8,
-                    ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: const Color(0xFF2ABAFF),
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: Text(
-                      category,
+                      news.category,
                       style: const TextStyle(
                         fontFamily: 'SourceSansPro',
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                         color: Colors.white,
                         height: 1.0,
-                        letterSpacing: 0.0,
                       ),
                     ),
                   ),
@@ -79,12 +85,12 @@ class TrendingCard extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Title of the news
+            // Title
             Container(
               height: 75,
               alignment: Alignment.topLeft,
               child: Text(
-                title,
+                news.title,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -99,14 +105,19 @@ class TrendingCard extends StatelessWidget {
 
             const SizedBox(height: 16),
 
-            // Source logo, source name, verified icon, and date
+            // Publisher logo, name, verified, date
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset(sourceLogo, width: 24, height: 24),
+                NetworkImageWithPlaceholder(
+                  imageUrl: news.publisherIcon,
+                  width: 24,
+                  height: 24,
+                  isSvg: true,
+                ),
                 const SizedBox(width: 8),
                 Text(
-                  source,
+                  news.publisher,
                   style: const TextStyle(
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF999999),
@@ -114,10 +125,15 @@ class TrendingCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(Icons.verified, color: Color(0xFF2ABAFF), size: 16),
+                if (news.isVerified)
+                  const Icon(
+                    Icons.verified,
+                    color: Color(0xFF2ABAFF),
+                    size: 16,
+                  ),
                 const Spacer(),
                 Text(
-                  date,
+                  news.date,
                   style: const TextStyle(
                     color: Color(0xFF999999),
                     fontSize: 16,

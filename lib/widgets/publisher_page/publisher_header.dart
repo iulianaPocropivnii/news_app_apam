@@ -1,24 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../models/publisher_model.dart';
+import '../shared/network_image_with_placeholder.dart';
 
 class PublisherHeader extends StatelessWidget {
-  final String logoUrl;
-  final String newsCount;
-  final String followersCount;
-  final String followingCount;
-  final String name;
-  final String description;
-  final bool isVerified;
+  final PublisherModel publisher;
 
-  const PublisherHeader({
-    super.key,
-    required this.logoUrl,
-    required this.newsCount,
-    required this.followersCount,
-    required this.followingCount,
-    required this.name,
-    required this.description,
-    required this.isVerified,
-  });
+  // constructorul nu trebuie să fie const dacă publisher vine dinamic
+  PublisherHeader({super.key, required this.publisher});
 
   @override
   Widget build(BuildContext context) {
@@ -29,40 +17,38 @@ class PublisherHeader extends StatelessWidget {
         children: [
           const SizedBox(height: 16),
 
-          // Section: Logo + Stats + Follow Button
+          // Logo + Stats + Follow Button
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Logo
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: Image.asset(
-                  logoUrl,
-                  width: 108,
-                  height: 108,
-                  fit: BoxFit.cover,
-                ),
+              NetworkImageWithPlaceholder(
+                imageUrl: publisher.logo,
+                width: 105,
+                height: 105,
+                isSvg: true,
               ),
-              const SizedBox(width: 40),
 
-              // Stats and Follow Button Container
-              Container(
-                width: 256,
+              const SizedBox(width: 25),
+
+              SizedBox(
+                width: 230,
                 height: 108,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
                   children: [
-                    // Row: Statistics
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        _buildStatColumn(newsCount, "News"),
-                        _buildStatColumn(followersCount, "Followers"),
-                        _buildStatColumn(followingCount, "Following"),
+                        _buildStatColumn(publisher.newsCount, "News"),
+                        _buildStatColumn(publisher.followers, "Followers"),
+                        _buildStatColumn(
+                          publisher.following.toString(),
+                          "Following",
+                        ),
                       ],
                     ),
 
-                    // Follow Button
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
@@ -75,11 +61,11 @@ class PublisherHeader extends StatelessWidget {
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
-                        child: const Text(
-                          "Follow",
-                          style: TextStyle(
+                        child: Text(
+                          publisher.isFollowing ? "Following" : "Follow",
+                          style: const TextStyle(
                             fontWeight: FontWeight.bold,
-                            fontSize: 16,
+                            fontSize: 14,
                           ),
                         ),
                       ),
@@ -92,11 +78,11 @@ class PublisherHeader extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          // Section: Publisher Name + Verified Badge
+          // Name + Verified
           Row(
             children: [
               Text(
-                name,
+                publisher.name,
                 style: const TextStyle(
                   fontSize: 24,
                   fontFamily: 'Roboto',
@@ -105,22 +91,21 @@ class PublisherHeader extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              if (isVerified)
+              if (publisher.verified)
                 const Icon(Icons.verified, color: Color(0xFF2ABAFF), size: 20),
             ],
           ),
 
           const SizedBox(height: 8),
 
-          // Section: Publisher Description
+          // Bio
           Text(
-            description,
+            publisher.bio,
             style: const TextStyle(
               fontFamily: 'SourceSansPro',
               fontWeight: FontWeight.w400,
               fontSize: 16,
-              height: 26 / 16, // line-height 26px
-              letterSpacing: 0.0,
+              height: 26 / 16,
               color: Color(0xFF666666),
             ),
           ),
@@ -129,7 +114,6 @@ class PublisherHeader extends StatelessWidget {
     );
   }
 
-  // Helper: Builds a vertical column for each statistic
   Widget _buildStatColumn(String value, String label) {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -140,21 +124,17 @@ class PublisherHeader extends StatelessWidget {
           style: const TextStyle(
             fontFamily: 'Roboto',
             fontWeight: FontWeight.bold,
-            fontSize: 20,
-            height: 1.0,
-            letterSpacing: 0.0,
+            fontSize: 17,
             color: Colors.black,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 0),
         Text(
           label,
           style: const TextStyle(
             fontFamily: 'SourceSansPro',
             fontWeight: FontWeight.w400,
-            fontSize: 16,
-            height: 1.0,
-            letterSpacing: 0.0,
+            fontSize: 14,
             color: Color(0xFF999999),
           ),
         ),

@@ -1,0 +1,63 @@
+{
+  "publishers": [
+    {
+      "username": "forbesnews",
+      "name": "Forbes",
+      "verified": true,
+      "logo": "https://cdn.worldvectorlogo.com/logos/forbes-2.svg",
+      "bio": "Empowering your business journey with expert insights and influential perspectives.",
+      "stats": {
+        "news_count": "6.7k",
+        "followers": "2.5k",
+        "following": 100
+      },
+      "is_following": false
+    },
+    {
+      "username": "bloomberg",
+      "name": "Bloomberg",
+      "verified": true,
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/e/e3/BBC_News.svg",
+      "bio": "Trusted global news coverage.",
+      "stats": {
+        "news_count": "12.4k",
+        "followers": "4.1k",
+        "following": 50
+      },
+      "is_following": false
+    }
+  ],
+
+  "news": [
+    {
+      "id": 301,
+      "title": "Tech Startup Secures $50 Million Funding for Expansion",
+      "category": "Business",
+      "date": "Jun 11, 2023",
+      "publisher": "Forbes",
+      "publisher_verified": true,
+      "image": "https://t4.ftcdn.net/jpg/03/00/14/39/360_F_300143961_8kJTPiTbWallCIBxO0GQzoxgwE9cIRGG.jpg",
+      "is_bookmarked": false
+    },
+    {
+      "id": 302,
+      "title": "Global CEOs Predict Market Growth in 2024",
+      "category": "Finance",
+      "date": "Jun 10, 2023",
+      "publisher": "Forbes",
+      "publisher_verified": true,
+      "image": "https://cdn.pixabay.com/photo/2018/02/08/10/22/desk-3139127_1280.jpg",
+      "is_bookmarked": true
+    },
+    {
+      "id": 401,
+      "title": "BBC Announces Major Expansion of Global Newsrooms",
+      "category": "World",
+      "date": "Jul 12, 2023",
+      "publisher": "Bloomberg",
+      "publisher_verified": true,
+      "image": "https://ichef.bbci.co.uk/news/1024/branded_news/17AA2/production/_129982592_gettyimages-1457693515.jpg",
+      "is_bookmarked": false
+    }
+  ]
+}
