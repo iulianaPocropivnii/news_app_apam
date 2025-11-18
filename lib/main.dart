@@ -1,32 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'pages/home_page.dart';
-import 'pages/publisher_page.dart';
 
 void main() {
-  runApp(const NewsApp());
+  runApp(const MyApp());
 }
 
-class NewsApp extends StatelessWidget {
-  const NewsApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'News App',
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: Colors.white,
-        scaffoldBackgroundColor: Colors.white,
-      ),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const HomePage(),
-
-        '/publisher': (context) {
-          final name = ModalRoute.of(context)!.settings.arguments as String;
-          return PublisherPage(publisherName: name);
-        },
-      },
+      title: 'News App',
+      home: HomePage(),
+      // Optional: poți defini rute numite aici
+      // getPages: [
+      //   GetPage(name: '/publisher', page: () => PublisherPage()),
+      // ],
     );
   }
 }
