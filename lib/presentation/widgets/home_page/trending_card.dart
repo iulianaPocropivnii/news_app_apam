@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../models/news_model.dart';
+import '../../../domain/entities/news.dart';
 import '../shared/network_image_with_placeholder.dart';
 
 class TrendingCard extends StatelessWidget {
-  final NewsModel news;
+  final News news;
 
   const TrendingCard({super.key, required this.news});
 

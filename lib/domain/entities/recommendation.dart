@@ -20,18 +20,4 @@ class Recommendation {
     required this.isFollowing,
     required this.image,
   });
-
-  factory Recommendation.fromJson(Map<String, dynamic> json) {
-    return Recommendation(
-      id: json['id'],
-      publisher: json['publisher'] ?? '',
-      publisherIcon: json['publisher_icon'] ?? '', // default gol
-      publisherVerified: json['publisher_verified'] ?? false, // default false
-      date: json['date'] ?? '',
-      title: json['title'] ?? '',
-      category: json['category'] ?? '',
-      isFollowing: json['is_following'] ?? false, // default false
-      image: json['image'] ?? '',
-    );
-  }
 }

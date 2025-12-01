@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../models/publisher_model.dart';
+// Importă Entitatea, NU Modelul!
+import '../../../domain/entities/publisher.dart';
 import '../shared/network_image_with_placeholder.dart';
 
 class PublisherHeader extends StatelessWidget {
-  final PublisherModel publisher;
+  // Schimbă aici din PublisherModel în Publisher
+  final Publisher publisher;
 
-  // constructorul nu trebuie să fie const dacă publisher vine dinamic
-  PublisherHeader({super.key, required this.publisher});
-
+  const PublisherHeader({super.key, required this.publisher});
   @override
   Widget build(BuildContext context) {
     return Padding(
