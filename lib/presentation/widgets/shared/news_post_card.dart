@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../models/publisher_model.dart';
-import '../../models/recommendation_model.dart';
-import '../shared/network_image_with_placeholder.dart';
+import '../../../domain/entities/publisher.dart';
+import '../../../domain/entities/recommendation.dart';
+import 'network_image_with_placeholder.dart';
 
 enum NewsCardAction { follow, more }
 
@@ -38,7 +38,7 @@ class NewsPostCard extends StatelessWidget {
                 onTap:
                     onTapPublisher ??
                     () {
-                      final publisher = PublisherModel(
+                      final publisher = Publisher(
                         username: recommendation.publisher,
                         name: recommendation.publisher,
                         verified: recommendation.publisherVerified,
